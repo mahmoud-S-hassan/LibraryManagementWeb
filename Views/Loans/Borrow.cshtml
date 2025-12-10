@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Borrow Book";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-arrow-right-circle"></i> Borrow Book</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-form-check"></i> Borrow a Book
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="memberId" class="form-label">Select Member *</label>
+                        <select id="memberId" name="memberId" class="form-select" required>
+                            <option value="">-- Choose a member --</option>
+                            @foreach (var member in (SelectList)ViewBag.Members)
+                            {
+                                <option value="@member.Value">@member.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="bookId" class="form-label">Select Book *</label>
+                        <select id="bookId" name="bookId" class="form-select" required>
+                            <option value="">-- Choose a book --</option>
+                            @foreach (var book in (SelectList)ViewBag.Books)
+                            {
+                                <option value="@book.Value">@book.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-start">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Borrow Book
+                        </button>
+                        <a href="/loans" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-info-circle"></i> Important Notes</h5>
+                <ul class="small">
+                    <li>Only members with valid membership can borrow books</li>
+                    <li>Only available books can be borrowed</li>
+                    <li>Each member can borrow multiple books</li>
+                    <li>Default loan period is 14 days</li>
+                    <li>Books borrowed beyond 14 days are marked as overdue</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+

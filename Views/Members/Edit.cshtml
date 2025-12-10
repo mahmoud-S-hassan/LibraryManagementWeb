@@ -1,0 +1,55 @@
+﻿@model LibraryManagementWeb.Models.Member
+
+@{
+    ViewData["Title"] = "Edit Member";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-pencil"></i> Edit Member</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="MemberId">
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Full Name *</label>
+                        <input asp-for="Name" class="form-control">
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <input asp-for="Email" type="email" class="form-control">
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MembershipExpiry" class="form-label">Membership Expiry Date *</label>
+                        <input asp-for="MembershipExpiry" type="date" class="form-control">
+                        <span asp-validation-for="MembershipExpiry" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-start">
+                        <button type="submit" class="btn btn-warning btn-lg">
+                            <i class="bi bi-check-circle"></i> Update Member
+                        </button>
+                        <a href="/members" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

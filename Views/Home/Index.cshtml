@@ -1,0 +1,274 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+        <p class="text-white-50 mt-2">Welcome to Library Management System</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Total Books Card -->
+    <div class="col-md-6 col-lg-4">
+        <a href="/books" class="text-decoration-none">
+            <div class="stat-card books stat-card-hover">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper">
+                        <i class="bi bi-journal-text stat-icon"></i>
+                    </div>
+                    <span class="badge bg-light text-primary">View All</span>
+                </div>
+                <div class="number count-up" data-target="@ViewBag.TotalBooks">@ViewBag.TotalBooks</div>
+                <div class="label mb-2">Total Books</div>
+                <div class="progress" style="height: 4px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar bg-light" role="progressbar" style="width: 100%"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Available Books Card -->
+    <div class="col-md-6 col-lg-4">
+        <a href="/books" class="text-decoration-none">
+            <div class="stat-card books stat-card-hover" style="background: linear-gradient(135deg, #27ae60 0%, #16a085 100%);">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper">
+                        <i class="bi bi-check-circle stat-icon"></i>
+                    </div>
+                    @{
+                        var availablePercentage = ViewBag.TotalBooks > 0 ? (int)((double)ViewBag.AvailableBooks / ViewBag.TotalBooks * 100) : 0;
+                    }
+                    <span class="badge bg-light text-success">@availablePercentage%</span>
+                </div>
+                <div class="number count-up" data-target="@ViewBag.AvailableBooks">@ViewBag.AvailableBooks</div>
+                <div class="label mb-2">Available Books</div>
+                <div class="progress" style="height: 4px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar bg-light" role="progressbar" style="width: @availablePercentage%"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Total Members Card -->
+    <div class="col-md-6 col-lg-4">
+        <a href="/members" class="text-decoration-none">
+            <div class="stat-card members stat-card-hover">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper">
+                        <i class="bi bi-people stat-icon"></i>
+                    </div>
+                    <span class="badge bg-light text-info">Manage</span>
+                </div>
+                <div class="number count-up" data-target="@ViewBag.TotalMembers">@ViewBag.TotalMembers</div>
+                <div class="label mb-2">Total Members</div>
+                <div class="progress" style="height: 4px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar bg-light" role="progressbar" style="width: 100%"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Active Members Card -->
+    <div class="col-md-6 col-lg-4">
+        <a href="/members" class="text-decoration-none">
+            <div class="stat-card loans stat-card-hover">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper">
+                        <i class="bi bi-person-check stat-icon"></i>
+                    </div>
+                    @{
+                        var activePercentage = ViewBag.TotalMembers > 0 ? (int)((double)ViewBag.ActiveMembers / ViewBag.TotalMembers * 100) : 0;
+                    }
+                    <span class="badge bg-light text-primary">@activePercentage%</span>
+                </div>
+                <div class="number count-up" data-target="@ViewBag.ActiveMembers">@ViewBag.ActiveMembers</div>
+                <div class="label mb-2">Active Members</div>
+                <div class="progress" style="height: 4px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar bg-light" role="progressbar" style="width: @activePercentage%"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Total Loans Card -->
+    <div class="col-md-6 col-lg-4">
+        <a href="/loans" class="text-decoration-none">
+            <div class="stat-card loans stat-card-hover" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper">
+                        <i class="bi bi-arrow-repeat stat-icon"></i>
+                    </div>
+                    <span class="badge bg-light text-danger">History</span>
+                </div>
+                <div class="number count-up" data-target="@ViewBag.TotalLoans">@ViewBag.TotalLoans</div>
+                <div class="label mb-2">Total Loans</div>
+                <div class="progress" style="height: 4px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar bg-light progress-bar-animated" role="progressbar" style="width: 100%"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Overdue Loans Card -->
+    <div class="col-md-6 col-lg-4">
+        <a href="/loans/overdueloans" class="text-decoration-none">
+            <div class="stat-card loans stat-card-hover stat-card-pulse" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper">
+                        <i class="bi bi-exclamation-triangle stat-icon"></i>
+                    </div>
+                    @if (ViewBag.OverdueLoans > 0)
+                    {
+                        <span class="badge bg-danger">
+                            <i class="bi bi-bell-fill"></i> Alert
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-light text-success">
+                            <i class="bi bi-check2"></i> Clear
+                        </span>
+                    }
+                </div>
+                <div class="number count-up" data-target="@ViewBag.OverdueLoans">@ViewBag.OverdueLoans</div>
+                <div class="label mb-2">Overdue Loans</div>
+                <div class="progress" style="height: 4px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar bg-danger progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-20">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="/books/create" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-plus-circle"></i> Add Book
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/members/create" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-plus-circle"></i> Add Member
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/loans/borrow" class="btn btn-info btn-lg w-100">
+                            <i class="bi bi-arrow-right-circle"></i> Borrow Book
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/loans/activeloans" class="btn btn-warning btn-lg w-100">
+                            <i class="bi bi-list-check"></i> View Active Loans
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* <div class="col-lg-4"> *@
+    @*     <div class="card"> *@
+    @*         <div class="card-header"> *@
+    @*             <i class="bi bi-info-circle"></i> System Info *@
+    @*         </div> *@
+    @*         <div class="card-body"> *@
+    @*             <p><strong>System:</strong> Library Management System v1.0</p> *@
+    @*             <p><strong>Framework:</strong> ASP.NET Core 9.0</p> *@
+    @*             <p><strong>Database:</strong> SQL Server</p> *@
+    @*             <p><strong>Last Updated:</strong> @DateTime.Now.ToString("MMM dd, yyyy")</p> *@
+    @*         </div> *@
+    @*     </div> *@
+    @* </div> *@
+</div>
+
+@section Scripts {
+    <script>
+        // Enhanced stat card hover effects
+        document.querySelectorAll('.stat-card-hover').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+                this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.3)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+            });
+        });
+
+        // Count-up animation for numbers
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentValue = Math.floor(progress * (end - start) + start);
+                element.textContent = currentValue.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger count-up animation when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const countElements = document.querySelectorAll('.count-up');
+            
+            // Use Intersection Observer for scroll-triggered animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                        const target = parseInt(entry.target.getAttribute('data-target')) || 0;
+                        animateValue(entry.target, 0, target, 1500);
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            countElements.forEach(el => observer.observe(el));
+        });
+
+        // Add pulse animation to overdue loans if count > 0
+        const overdueCard = document.querySelector('.stat-card-pulse');
+        if (overdueCard) {
+            const overdueCount = parseInt(overdueCard.querySelector('.count-up').getAttribute('data-target'));
+            if (overdueCount > 0) {
+                setInterval(() => {
+                    overdueCard.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        overdueCard.style.transform = 'scale(1)';
+                    }, 200);
+                }, 3000);
+            }
+        }
+
+        // Add ripple effect on click
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+}

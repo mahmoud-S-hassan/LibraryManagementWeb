@@ -1,0 +1,87 @@
+﻿@model List<LibraryManagementWeb.Models.LoanRecord>
+
+@{
+    ViewData["Title"] = "Overdue Loans";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-exclamation-triangle"></i> Overdue Loans</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="btn-group" role="group">
+            <a href="/loans" class="btn btn-outline-primary">All Loans</a>
+            <a href="/loans/activeloans" class="btn btn-outline-info">Active Loans</a>
+            <a href="/loans/overdueloans" class="btn btn-outline-warning active">Overdue Loans</a>
+        </div>
+    </div>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="card">
+        <div class="no-data">
+            <i class="bi bi-inbox"></i>
+            <h5>No Overdue Loans</h5>
+            <p>All loans are on schedule!</p>
+            <a href="/loans" class="btn btn-primary">View All Loans</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-circle"></i> <strong>@Model.Count</strong> loan(s) are overdue. Please take action to retrieve the books.
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Member</th>
+                        <th>Book</th>
+                        <th>Borrowed Date</th>
+                        <th>Days Overdue</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var loan in Model.OrderBy(l => l.BorrowDate))
+                    {
+                        <tr class="table-danger">
+                            <td><strong>#@loan.LoanId</strong></td>
+                            <td>
+                                <a href="/members/details/@loan.MemberId" class="text-decoration-none">
+                                    @loan.Member?.Name
+                                </a>
+                            </td>
+                            <td>
+                                <a href="/books/details/@loan.BookId" class="text-decoration-none">
+                                    @loan.Book?.Title
+                                </a>
+                            </td>
+                            <td><small class="text-muted">@loan.BorrowDate.ToString("MMM dd, yyyy")</small></td>
+                            <td>
+                                <strong class="text-danger">@loan.DaysOverdue days</strong>
+                            </td>
+                            <td class="action-buttons">
+                                <a href="/loans/details/@loan.LoanId" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                <a href="/loans/return/@loan.LoanId" class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-circle"></i> Return
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+

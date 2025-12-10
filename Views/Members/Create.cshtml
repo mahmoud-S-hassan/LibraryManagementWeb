@@ -1,0 +1,67 @@
+﻿@model LibraryManagementWeb.Models.Member
+
+@{
+    ViewData["Title"] = "Add Member";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-plus-circle"></i> Add New Member</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Full Name *</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter member name">
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address">
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MembershipExpiry" class="form-label">Membership Expiry Date *</label>
+                        <input asp-for="MembershipExpiry" type="date" class="form-control">
+                        <span asp-validation-for="MembershipExpiry" class="text-danger small"></span>
+                        <small class="text-muted d-block mt-2">Set a date when this member's subscription expires</small>
+                    </div>
+
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-start">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Add Member
+                        </button>
+                        <a href="/members" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-info-circle"></i> Tips</h5>
+                <ul class="small">
+                    <li>Member name is required</li>
+                    <li>Email helps with communication</li>
+                    <li>Set membership expiry dates to track subscription status</li>
+                    <li>Members can only borrow books if membership is valid</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

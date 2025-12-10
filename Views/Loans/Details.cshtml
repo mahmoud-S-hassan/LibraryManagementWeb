@@ -1,0 +1,98 @@
+﻿@model LibraryManagementWeb.Models.LoanRecord
+
+@{
+    ViewData["Title"] = "Loan Details";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-arrow-repeat"></i> Loan Details</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                Loan #@Model.LoanId
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Member</label>
+                        <p>
+                            <a href="/members/details/@Model.MemberId" class="text-decoration-none">
+                                @Model.Member?.Name
+                            </a>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Book</label>
+                        <p>
+                            <a href="/books/details/@Model.BookId" class="text-decoration-none">
+                                @Model.Book?.Title
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Borrowed Date</label>
+                        <p>@Model.BorrowDate.ToString("MMMM dd, yyyy hh:mm tt")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Return Date</label>
+                        <p>
+                            @if (Model.IsReturned())
+                            {
+                                @Model.ReturnDate?.ToString("MMMM dd, yyyy hh:mm tt")
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not yet returned</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Days Borrowed</label>
+                        <p>@Model.DaysBorrowed days</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Status</label>
+                        <p>
+                            @if (Model.IsReturned())
+                            {
+                                <span class="badge bg-success">Returned</span>
+                            }
+                            else if (Model.IsOverdue)
+                            {
+                                <span class="badge bg-danger">Overdue (@Model.DaysOverdue days)</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">Active</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    @if (!Model.IsReturned())
+                    {
+                        <a href="/loans/return/@Model.LoanId" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Return Book
+                        </a>
+                    }
+                    <a href="/loans" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to Loans
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

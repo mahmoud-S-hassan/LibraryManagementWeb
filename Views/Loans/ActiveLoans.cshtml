@@ -1,0 +1,107 @@
+﻿@model List<LibraryManagementWeb.Models.LoanRecord>
+
+@{
+    ViewData["Title"] = "Active Loans";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1><i class="bi bi-arrow-repeat"></i> Active Loans</h1>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="/loans/borrow" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle"></i> Borrow Book
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="btn-group" role="group">
+            <a href="/loans" class="btn btn-outline-primary">All Loans</a>
+            <a href="/loans/activeloans" class="btn btn-outline-info active">Active Loans</a>
+            <a href="/loans/overdueloans" class="btn btn-outline-warning">Overdue Loans</a>
+        </div>
+    </div>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="card">
+        <div class="no-data">
+            <i class="bi bi-inbox"></i>
+            <h5>No Active Loans</h5>
+            <p>All books have been returned or there are no loans yet.</p>
+            <a href="/loans/borrow" class="btn btn-primary">Borrow Book</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Member</th>
+                        <th>Book</th>
+                        <th>Borrowed Date</th>
+                        <th>Days Borrowed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var loan in Model.OrderByDescending(l => l.BorrowDate))
+                    {
+                        <tr class="@(loan.IsOverdue ? "table-danger" : "")">
+                            <td><strong>#@loan.LoanId</strong></td>
+                            <td>
+                                <a href="/members/details/@loan.MemberId" class="text-decoration-none">
+                                    @loan.Member?.Name
+                                </a>
+                            </td>
+                            <td>
+                                <a href="/books/details/@loan.BookId" class="text-decoration-none">
+                                    @loan.Book?.Title
+                                </a>
+                            </td>
+                            <td><small class="text-muted">@loan.BorrowDate.ToString("MMM dd, yyyy")</small></td>
+                            <td>
+                                <strong>@loan.DaysBorrowed days</strong>
+                            </td>
+                            <td>
+                                @if (loan.IsOverdue)
+                                {
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-exclamation-circle"></i> Overdue (@loan.DaysOverdue d)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">
+                                        <i class="bi bi-clock"></i> Active
+                                    </span>
+                                }
+                            </td>
+                            <td class="action-buttons">
+                                <a href="/loans/details/@loan.LoanId" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                <a href="/loans/return/@loan.LoanId" class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-circle"></i> Return
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+

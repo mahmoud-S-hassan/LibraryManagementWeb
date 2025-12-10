@@ -1,0 +1,133 @@
+﻿@model List<LibraryManagementWeb.Models.LoanRecord>
+
+@{
+    ViewData["Title"] = $"Loans for {ViewBag.MemberName}";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-arrow-repeat"></i> Loans for @ViewBag.MemberName</h1>
+    </div>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="card">
+        <div class="no-data">
+            <i class="bi bi-inbox"></i>
+            <h5>No Loans Found</h5>
+            <p>This member has not borrowed any books.</p>
+            <a href="/members" class="btn btn-primary">Back to Members</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <small class="text-muted">Total Loans</small>
+                    <h5>@Model.Count</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <small class="text-muted">Active Loans</small>
+                    <h5>@Model.Count(l => !l.IsReturned())</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <small class="text-muted">Returned</small>
+                    <h5>@Model.Count(l => l.IsReturned())</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <small class="text-muted">Overdue</small>
+                    <h5>@Model.Count(l => l.IsOverdue)</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Book</th>
+                        <th>Borrowed</th>
+                        <th>Returned</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var loan in Model.OrderByDescending(l => l.BorrowDate))
+                    {
+                        <tr>
+                            <td><strong>#@loan.LoanId</strong></td>
+                            <td>
+                                <a href="/books/details/@loan.BookId" class="text-decoration-none">
+                                    @loan.Book?.Title
+                                </a>
+                            </td>
+                            <td><small class="text-muted">@loan.BorrowDate.ToString("MMM dd, yyyy")</small></td>
+                            <td>
+                                @if (loan.IsReturned())
+                                {
+                                    <small class="text-muted">@loan.ReturnDate?.ToString("MMM dd, yyyy")</small>
+                                }
+                                else
+                                {
+                                    <small class="text-muted">-</small>
+                                }
+                            </td>
+                            <td>
+                                @if (loan.IsReturned())
+                                {
+                                    <span class="badge bg-success">Returned</span>
+                                }
+                                else if (loan.IsOverdue)
+                                {
+                                    <span class="badge bg-danger">Overdue (@loan.DaysOverdue d)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">Active (@loan.DaysBorrowed d)</span>
+                                }
+                            </td>
+                            <td class="action-buttons">
+                                <a href="/loans/details/@loan.LoanId" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                @if (!loan.IsReturned())
+                                {
+                                    <a href="/loans/return/@loan.LoanId" class="btn btn-sm btn-success">
+                                        <i class="bi bi-check-circle"></i> Return
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="/members/details/@ViewBag.MemberId" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Member
+        </a>
+    </div>
+}
+

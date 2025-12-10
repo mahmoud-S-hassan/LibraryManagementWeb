@@ -1,0 +1,82 @@
+﻿@model List<LibraryManagementWeb.Models.LoanRecord>
+
+@{
+    ViewData["Title"] = $"Active Loans for {ViewBag.BookTitle}";
+}
+
+<div class="page-header">
+    <div class="container-xl">
+        <h1><i class="bi bi-arrow-repeat"></i> Active Loans for @ViewBag.BookTitle</h1>
+    </div>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="card">
+        <div class="no-data">
+            <i class="bi bi-inbox"></i>
+            <h5>No Active Loans</h5>
+            <p>All copies of this book have been returned.</p>
+            <a href="/books" class="btn btn-primary">Back to Books</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Member</th>
+                        <th>Borrowed Date</th>
+                        <th>Days Borrowed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var loan in Model.OrderByDescending(l => l.BorrowDate))
+                    {
+                        <tr>
+                            <td><strong>#@loan.LoanId</strong></td>
+                            <td>
+                                <a href="/members/details/@loan.MemberId" class="text-decoration-none">
+                                    @loan.Member?.Name
+                                </a>
+                            </td>
+                            <td><small class="text-muted">@loan.BorrowDate.ToString("MMM dd, yyyy")</small></td>
+                            <td><strong>@loan.DaysBorrowed days</strong></td>
+                            <td>
+                                @if (loan.IsOverdue)
+                                {
+                                    <span class="badge bg-danger">Overdue (@loan.DaysOverdue d)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">Active</span>
+                                }
+                            </td>
+                            <td class="action-buttons">
+                                <a href="/loans/details/@loan.LoanId" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                <a href="/loans/return/@loan.LoanId" class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-circle"></i> Return
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="/books/details/@ViewBag.BookId" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Book
+        </a>
+    </div>
+}
+
